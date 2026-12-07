@@ -1,5 +1,5 @@
 ---
-import { formatVerifiedDateIt, VERIFIED_DATE } from '../consts';
+import { formatDayIt, REFERRAL_VERIFIED_DATE } from '../consts';
 import type { Model } from '../types';
 import modelsData from '../content/models.json';
 
@@ -8,7 +8,7 @@ interface Props {
   footnote?: string;
 }
 
-const defaultFootnote = `Controllato a ${formatVerifiedDateIt(VERIFIED_DATE)}. Vale sulle auto nuove comprate da Tesla; Model S e Model X restano fuori. Tesla può cambiare l'offerta.`;
+const defaultFootnote = `Controllato il ${formatDayIt(REFERRAL_VERIFIED_DATE)}. Vale sulle auto nuove comprate da Tesla; Model S e Model X restano fuori. Tesla può cambiare l'offerta.`;
 const { models = modelsData as Model[], footnote = defaultFootnote } = Astro.props;
 ---
 

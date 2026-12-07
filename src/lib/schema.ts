@@ -127,7 +127,9 @@ export function pageGraph(nodes: object[]) {
   };
 }
 
-const HOME_FAQ = (faq as FaqItem[]).slice(0, 5);
+/** Quante domande della FAQ vanno in home (pagina e dati strutturati insieme). */
+export const HOME_FAQ_COUNT = 7;
+const HOME_FAQ = (faq as FaqItem[]).slice(0, HOME_FAQ_COUNT);
 
 export function homeJsonLd() {
   const crumbs: Crumb[] = [{ name: 'Home', path: '/' }];
