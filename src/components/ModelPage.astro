@@ -16,6 +16,7 @@ import {
   REFERRAL_URL,
   ROUTES,
   VERIFIED_DATE,
+  PRICES_VERIFIED_DATE,
 } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { modelJsonLd } from '../lib/schema';
@@ -27,7 +28,7 @@ interface Props {
 
 const { model } = Astro.props;
 const isDev = import.meta.env.DEV;
-const verified = formatVerifiedDateIt(VERIFIED_DATE);
+const verified = formatVerifiedDateIt(PRICES_VERIFIED_DATE);
 const hasEstimate =
   model.estimateEur !== null && model.kwhPer100km !== null && model.energyPriceEur !== null;
 const crumbs = [
@@ -54,7 +55,7 @@ function formatEur(value: number): string {
         )
       }
       <div class="mt-4">
-        <ArticleMeta reading={model.name} />
+        <ArticleMeta reading={model.name} verifiedOn={PRICES_VERIFIED_DATE} />
       </div>
 
       <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">

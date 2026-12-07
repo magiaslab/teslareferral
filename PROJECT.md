@@ -76,5 +76,8 @@ Fatti e date in `src/content/assisted-driving.json` (prezzo, paesi, scadenza tra
 ## Date di verifica
 
 - `REFERRAL_VERIFIED_DATE` (`src/consts.ts`): ultimo controllo del programma referral su tesla.com/it_it (pagina «Segnala e guadagna» e link ts.la). Compare in home, nel piè di pagina, nella tabella modelli e nel titolo per Google («dicembre 2026»). Aggiornarla ogni mese, dopo aver riaperto le due pagine.
-- `VERIFIED_DATE`: data dei listini e delle pagine con i prezzi. Si cambia solo quando si rileggono i prezzi sul configuratore.
+- `PRICES_VERIFIED_DATE`: ultimo controllo dei listini Model 3 e Model Y sul configuratore (prezzo in contanti per privati). Vale per prezzi, schede modello, Model 3 2026 e Model Y Standard (riga «Ultimo aggiornamento» e `dateModified`). Al 07/12/2026 listini identici al 9/10.
+- `VERIFIED_DATE`: data generale delle altre pagine (ricarica, store, software, FAQ…). Si cambia solo quando quelle pagine vengono riviste.
+- `availability.json`: `checkedAt` è il controllo dello stock (vale per consegna e tempi di consegna), `configuredCheckedAt` la data delle stime di consegna del configuratore. Le stime si leggono solo aprendo il riepilogo ordine: da rifare a mano.
+- `assisted-driving.json`: `publishedAt` è la data di pubblicazione delle guide, `checkedAt` l'ultimo controllo delle pagine Tesla, `euVoteOn` il voto europeo atteso. Dopo il voto del 15/12 aggiornare testo e fonti.
 - Dal 30/10/2026 Tesla ha cambiato il referral in altri paesi (Stati Uniti) e il riassunto AI di Google lo riporta come generale. In Italia al 07/12/2026 vale ancora: la home lo dice nella sezione «Il referral Tesla vale ancora in Italia?».

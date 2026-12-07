@@ -9,6 +9,7 @@ import KeyPoints from '../components/KeyPoints.astro';
 import ReferralCta from '../components/ReferralCta.astro';
 import Step from '../components/Step.astro';
 import StockStatus from '../components/StockStatus.astro';
+import availability from '../content/availability.json';
 import { formatVerifiedDateIt, REFERRAL_CTA, ROUTES } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { articlePageJsonLd } from '../lib/schema';
@@ -16,7 +17,7 @@ import type { FaqItem } from '../types';
 import { getCollection } from 'astro:content';
 
 const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
-const verified = formatVerifiedDateIt();
+const verified = formatVerifiedDateIt(availability.checkedAt);
 const title = `Tesla pronta consegna (${verified}): Milano, Roma, Bologna e stock Italia`;
 const description =
   'Tesla in pronta consegna in Italia: come funziona, dove si ritira (Milano, Roma, Bologna, Padova, Torino), differenze tra Model 3 e Model Y disponibili e perché a fine trimestre ce ne sono di più. Stesso prezzo + 1.000 km Supercharger con il referral.';
@@ -42,6 +43,7 @@ const pageFaq: FaqItem[] = [
 ];
 
 const jsonLd = articlePageJsonLd({
+  modified: availability.checkedAt,
   path: ROUTES.delivery,
   crumbName: 'Pronta consegna',
   headline: h1,
@@ -56,7 +58,7 @@ const jsonLd = articlePageJsonLd({
     <div class="wrap max-w-[76ch]">
       <Breadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Pronta consegna', path: ROUTES.delivery }]} />
       <div class="mt-4">
-        <ArticleMeta reading="Guida · Lettura 9 min" />
+        <ArticleMeta verifiedOn={availability.checkedAt} reading="Guida · Lettura 9 min" />
       </div>
       <h1 class="display-40 m-0 mt-4">{h1}</h1>
       <p class="body-18 m-0 mt-6">

@@ -14,6 +14,8 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 export const MAGIASLAB_URL = 'https://www.magiaslab.com';
 /** Fonte unica per badge visibile e JSON-LD (`dateModified`). */
 export const VERIFIED_DATE = '2026-10-09';
+/** Ultimo controllo dei listini sul configuratore tesla.com/it_it (Model 3 e Model Y, prezzo in contanti per privati). */
+export const PRICES_VERIFIED_DATE = '2026-12-07';
 export const REFERRAL_CTA =
   'Stesso prezzo di listino. In più 1.000 km Supercharger: applica il codice prima di ordinare';
 export const OWNER = 'Alessandro Cipriani — Magias Lab';

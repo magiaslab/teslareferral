@@ -8,6 +8,7 @@ import KeyPoints from '../components/KeyPoints.astro';
 import ReferralCta from '../components/ReferralCta.astro';
 import SpecTable from '../components/SpecTable.astro';
 import StockStatus from '../components/StockStatus.astro';
+import availability from '../content/availability.json';
 import waitTimes from '../content/wait-times.json';
 import { REFERRAL_CTA, ROUTES } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -37,6 +38,7 @@ const pageFaq: FaqItem[] = [
 ];
 
 const jsonLd = articlePageJsonLd({
+  modified: availability.checkedAt,
   path: ROUTES.deliveryTimes,
   crumbName: 'Tempi di consegna',
   headline: h1,
@@ -63,7 +65,7 @@ const jsonLd = articlePageJsonLd({
         ]}
       />
       <div class="mt-4">
-        <ArticleMeta reading="Guida · Lettura 7 min" />
+        <ArticleMeta verifiedOn={availability.checkedAt} reading="Guida · Lettura 7 min" />
       </div>
       <h1 class="display-40 m-0 mt-4">{h1}</h1>
       <p class="body-18 m-0 mt-6">

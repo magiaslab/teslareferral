@@ -8,12 +8,12 @@ import KeyPoints from '../components/KeyPoints.astro';
 import ReferralCta from '../components/ReferralCta.astro';
 import SpecTable from '../components/SpecTable.astro';
 import prices from '../content/prices.json';
-import { formatVerifiedDateIt, REFERRAL_CTA, ROUTES } from '../consts';
+import { PRICES_VERIFIED_DATE, formatVerifiedDateIt, REFERRAL_CTA, ROUTES } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { articlePageJsonLd } from '../lib/schema';
 import type { FaqItem, PriceRow } from '../types';
 
-const verified = formatVerifiedDateIt();
+const verified = formatVerifiedDateIt(PRICES_VERIFIED_DATE);
 const model3From = (prices.rows as PriceRow[])
   .filter((row) => row.model === 'Model 3')
   .sort((a, b) => a.listinoEur - b.listinoEur)[0];
@@ -61,6 +61,7 @@ const pageFaq: FaqItem[] = [
 ];
 
 const jsonLd = articlePageJsonLd({
+  modified: PRICES_VERIFIED_DATE,
   path: ROUTES.model3_2026,
   crumbName: 'Model 3 2026',
   headline: h1,
@@ -90,7 +91,7 @@ const jsonLd = articlePageJsonLd({
         ]}
       />
       <div class="mt-4">
-        <ArticleMeta reading="Guida · Lettura 6 min" />
+        <ArticleMeta verifiedOn={PRICES_VERIFIED_DATE} reading="Guida · Lettura 6 min" />
       </div>
       <h1 class="display-40 m-0 mt-4">{h1}</h1>
       <p class="body-18 m-0 mt-6">

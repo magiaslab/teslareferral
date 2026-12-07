@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
  * Va aggiornata a mano: la data in testa dice al lettore quanto è fresca.
  */
 const day = formatDayIt(availability.checkedAt);
+const configuredDay = formatDayIt(availability.configuredCheckedAt);
 const empty = availability.stock.every((row) => row.count === 0);
 ---
 
@@ -21,7 +22,7 @@ const empty = availability.stock.every((row) => row.count === 0);
       empty ? (
         <p class="m-0">
           Sul sito Tesla oggi <strong>non c'è nessuna Model 3 o Model Y nuova in pronta consegna</strong>.
-          Lo stock di solito si riempie verso fine trimestre, quindi a dicembre.
+          Di solito arriva verso fine trimestre: in queste settimane conviene ricontrollare spesso.
         </p>
       ) : (
         <p class="m-0">
@@ -30,7 +31,7 @@ const empty = availability.stock.every((row) => row.count === 0);
         </p>
       )
     }
-    <p class="m-0 mt-3">Se ordini adesso una configurata, il configuratore stima:</p>
+    <p class="m-0 mt-3">Per una configurata, il configuratore il {configuredDay} stimava:</p>
     <ul class="m-0 mt-2 pl-5 list-disc">
       {
         availability.configured.map((row) => (

@@ -9,6 +9,7 @@ import {
   OWNER_NAME,
   SITE_URL,
   VERIFIED_DATE,
+  PRICES_VERIFIED_DATE,
 } from '../consts';
 import faq from '../content/faq.json';
 import models from '../content/models.json';
@@ -194,6 +195,7 @@ export function modelJsonLd(model: Model) {
       headline: model.h1,
       description: model.seoDescription,
       about: `Referral Tesla ${model.name}`,
+      dateModified: PRICES_VERIFIED_DATE,
     }),
     {
       '@type': 'ItemList',
@@ -229,6 +231,8 @@ export function articlePageJsonLd(opts: {
   };
   /** Pagine nate dopo VERIFIED_DATE: data di pubblicazione e di verifica proprie. */
   date?: string;
+  /** Ultima revisione dei contenuti, se diversa da `date` (es. listini ricontrollati). */
+  modified?: string;
 }) {
   const url = `${SITE_URL}${opts.path}`;
   const crumbs: Crumb[] = opts.crumbs ?? (opts.path === '/ricarica-domestica'
@@ -249,7 +253,7 @@ export function articlePageJsonLd(opts: {
       description: opts.description,
       about: opts.about,
       datePublished: opts.date,
-      dateModified: opts.date,
+      dateModified: opts.modified ?? opts.date,
     }),
   ];
   if (opts.itemList?.items.length) {

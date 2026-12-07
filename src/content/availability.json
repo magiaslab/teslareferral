@@ -1,12 +1,29 @@
 {
-  "checkedAt": "2026-10-31",
-  "source": "Inventario «Nuove» e configuratore tesla.com Italia, controllati a mano.",
+  "checkedAt": "2026-12-07",
+  "configuredCheckedAt": "2026-10-31",
+  "source": "Inventario «Nuove» di tesla.com Italia controllato a mano il 7 dicembre 2026; stime di consegna lette sul configuratore il 31 ottobre 2026 (prezzi chiavi in mano uguali al 7 dicembre).",
   "stock": [
-    { "model": "Model 3", "count": 0 },
-    { "model": "Model Y", "count": 0 }
+    {
+      "model": "Model 3",
+      "count": 0
+    },
+    {
+      "model": "Model Y",
+      "count": 0
+    }
   ],
   "configured": [
-    { "model": "Model Y", "version": "Trazione posteriore", "estimate": "gennaio–febbraio 2027", "price": "42.497 € chiavi in mano" },
-    { "model": "Model 3", "version": "Trazione posteriore", "estimate": "1° trimestre 2027", "price": "38.378 € chiavi in mano" }
+    {
+      "model": "Model Y",
+      "version": "Trazione posteriore",
+      "estimate": "gennaio–febbraio 2027",
+      "price": "42.497 € chiavi in mano"
+    },
+    {
+      "model": "Model 3",
+      "version": "Trazione posteriore",
+      "estimate": "1° trimestre 2027",
+      "price": "38.378 € chiavi in mano"
+    }
   ]
 }
