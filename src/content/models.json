@@ -7,7 +7,7 @@
     "benefit": "1.000 km di ricariche Supercharger gratuite",
     "benefitShort": "1.000 km Supercharger",
     "intro": "Sulla Model Y nuova il referral Tesla aggiunge circa 1.000 km Supercharger, su tutte le versioni, senza alzare il listino. Il codice va usato prima di confermare l'ordine.",
-    "quickAnswer": "La Tesla Model Y in Italia è il SUV elettrico più richiesto: autonomia WLTP indicativa da circa 350 a oltre 500 km secondo la versione, di solito 5 posti, listino da 40.990 € su Tesla.com (ottobre 2026). Il referral aggiunge 1.000 km Supercharger allo stesso prezzo, se lo usi prima di ordinare.",
+    "quickAnswer": "La Tesla Model Y in Italia è il SUV elettrico più richiesto: autonomia WLTP da 525 a 622 km secondo la versione, di solito 5 posti, listino da 40.990 € su Tesla.com (dicembre 2026). Il referral aggiunge 1.000 km Supercharger allo stesso prezzo, se lo usi prima di ordinare.",
     "why": "La Model Y Juniper è il SUV che uso ogni giorno: casa, città e qualche viaggio. I 1.000 km Supercharger coprono i primi extraurbani; in settimana carico a casa. Chi cerca uno sconto Tesla Model Y trova un extra di ricarica, non un taglio al prezzo.",
     "bullets": [
       "Vale su RWD, Long Range RWD, Long Range AWD e Performance.",
@@ -30,7 +30,7 @@
     "seoDescription": "Tesla Model Y 2026: versioni Standard, Premium, Long Range e Performance, autonomia, 7 posti, prezzo e pronta consegna. Referral: stesso listino + 1.000 km Supercharger.",
     "h1": "Tesla Model Y 2026: guida completa",
     "keyPoints": [
-      "Autonomia WLTP indicativa: da circa 350 km (RWD) a oltre 500 km (Long Range).",
+      "Autonomia WLTP sul configuratore: da 525 km (trazione posteriore) a 622 km (Long Range AWD).",
       "La Standard è la RWD d'ingresso; i 7 posti non sono la norma in Italia.",
       "Listino su Tesla.com; incentivi pubblici indipendenti dal referral.",
       "1.000 km Supercharger, stesso prezzo, codice prima dell'ordine."
@@ -40,15 +40,15 @@
       {
         "id": "autonomia",
         "h2": "Tesla Model Y: autonomia reale per versione",
-        "answer": "L'autonomia Tesla Model Y dipende dalla versione: la RWD resta nella fascia indicativa 350–400 km WLTP, le Long Range salgono spesso sopra i 500 km. In inverno e in autostrada i numeri reali scendono. Conta il dato del configuratore Tesla, non un valore unico di brochure.",
+        "answer": "L'autonomia Tesla Model Y dipende dalla versione: sul configuratore la trazione posteriore fa 525 km WLTP, le Long Range 603 e 622 km, la Performance 580 km. In inverno e in autostrada i numeri reali scendono. Conta il dato del configuratore Tesla, non un valore unico di brochure.",
         "body": "Per i viaggi uso i Supercharger; in settimana carico a casa. La chimica (LFP sulla RWD, NMC sulle Long Range) cambia come tieni la percentuale quotidiana, non i 1.000 km del referral.",
-        "tableCaption": "Autonomia Tesla Model Y (WLTP indicativa)",
-        "tableHeaders": ["Versione", "Autonomia WLTP (indicativa)"],
+        "tableCaption": "Autonomia Tesla Model Y (WLTP, configuratore Tesla dicembre 2026)",
+        "tableHeaders": ["Versione", "Autonomia WLTP"],
         "tableRows": [
-          { "label": "RWD / Standard", "value": "circa 350–400 km" },
-          { "label": "Long Range RWD", "value": "circa 500–600 km" },
-          { "label": "Long Range AWD", "value": "circa 500–560 km" },
-          { "label": "Performance", "value": "circa 480–530 km" }
+          { "label": "RWD / Standard", "value": "525 km" },
+          { "label": "Long Range RWD", "value": "603 km" },
+          { "label": "Long Range AWD", "value": "622 km" },
+          { "label": "Performance", "value": "580 km" }
         ],
         "relatedHref": "/ricarica",
         "relatedLabel": "Come ricaricare LFP e NMC"
@@ -64,7 +64,7 @@
       {
         "id": "premium",
         "h2": "Model Y Premium: cosa cambia",
-        "answer": "In Italia «Tesla Model Y Premium» indica di solito le versioni sopra la Standard: listino Long Range RWD da 50.990 € e autonomia WLTP indicativa intorno ai 600 km, contro 40.990 € e 525 km della versione base (ottobre 2026). Verifica tesla.com. Il referral vale uguale, 1.000 km Supercharger sul nuovo.",
+        "answer": "In Italia «Tesla Model Y Premium» indica di solito le versioni sopra la Standard: listino Long Range RWD da 50.990 € e 603 km WLTP, contro 40.990 € e 525 km della versione base (dicembre 2026). Verifica tesla.com. Il referral vale uguale, 1.000 km Supercharger sul nuovo.",
         "body": "Se confronti Standard e Premium, parti dalla scheda Tesla, non da un listino di terzi.",
         "relatedHref": "/model-y-standard",
         "relatedLabel": "Tabella Standard vs Premium"
@@ -93,7 +93,7 @@
     "faq": [
       {
         "q": "Qual è l'autonomia della Model Y?",
-        "a": "Dipende dalla versione: RWD in fascia indicativa 350–400 km WLTP, Long Range spesso sopra i 500 km. Verifica il configuratore. In inverno e in autostrada i km reali scendono."
+        "a": "Dipende dalla versione: 525 km WLTP la trazione posteriore, 603 e 622 km le Long Range, 580 km la Performance (configuratore, dicembre 2026). Verifica il configuratore. In inverno e in autostrada i km reali scendono."
       },
       {
         "q": "Cos'è la Model Y Standard?",
@@ -101,7 +101,7 @@
       },
       {
         "q": "Model Y Premium: cosa cambia?",
-        "a": "Di solito allestimento e autonomia sopra la Standard: 50.990 € e ~600 km WLTP contro 40.990 € e 525 km della versione base (ottobre 2026). Verifica tesla.com. Il referral non cambia."
+        "a": "Di solito allestimento e autonomia sopra la Standard: 50.990 € e 603 km WLTP contro 40.990 € e 525 km della versione base (dicembre 2026). Verifica tesla.com. Il referral non cambia."
       },
       {
         "q": "La Model Y è a 7 posti?",
@@ -125,7 +125,7 @@
     "benefit": "1.000 km di ricariche Supercharger gratuite",
     "benefitShort": "1.000 km Supercharger",
     "intro": "Sulla Model 3 nuova il referral Tesla aggiunge circa 1.000 km Supercharger, su tutte le versioni, senza alzare il listino. Il codice va usato prima di confermare l'ordine.",
-    "quickAnswer": "La Tesla Model 3 2026 è la Highland: berline elettrica con autonomia WLTP indicativa da circa 500 a oltre 600 km secondo la versione e listino da 36.990 € su Tesla.com (ottobre 2026). Il referral non sconta il prezzo: aggiunge 1.000 km Supercharger se applichi il codice prima dell'ordine.",
+    "quickAnswer": "La Tesla Model 3 2026 è la Highland: berline elettrica con autonomia WLTP da 572 a 750 km secondo la versione e listino da 36.990 € su Tesla.com (dicembre 2026). Il referral non sconta il prezzo: aggiunge 1.000 km Supercharger se applichi il codice prima dell'ordine.",
     "why": "La Model 3 Highland è l'auto da tutti i giorni: wallbox in settimana, Supercharger nei viaggi. I 1.000 km coprono i primi extraurbani. Chi cerca uno sconto Tesla Model 3 trova un extra di ricarica, non un taglio al listino.",
     "bullets": [
       "Vale su Standard, Long Range RWD, Long Range AWD e Performance.",
@@ -149,7 +149,7 @@
     "h1": "Tesla Model 3 2026: guida completa",
     "keyPoints": [
       "La Model 3 2026 in Italia è la generazione Highland.",
-      "Autonomia WLTP indicativa: da circa 500 km (Standard) a oltre 600 km (Long Range).",
+      "Autonomia WLTP sul configuratore: da 572 km (trazione posteriore) a 750 km (Long Range RWD).",
       "Listino su Tesla.com; incentivi pubblici indipendenti dal referral.",
       "1.000 km Supercharger, stesso prezzo, codice prima dell'ordine."
     ],
@@ -158,15 +158,15 @@
       {
         "id": "autonomia",
         "h2": "Tesla Model 3: autonomia reale per versione",
-        "answer": "L'autonomia Tesla Model 3 dipende dalla versione: la Standard/RWD sta in una fascia indicativa intorno ai 500 km WLTP, le Long Range salgono spesso sopra i 600 km. Freddo, velocità e clima riducono i km reali. Il numero che conta è quello del configuratore.",
+        "answer": "L'autonomia Tesla Model 3 dipende dalla versione: sul configuratore la trazione posteriore fa 572 km WLTP, la Long Range RWD 750 km, la Long Range AWD 660 km e la Performance 600 km. Freddo, velocità e clima riducono i km reali. Il numero che conta è quello del configuratore.",
         "body": "In settimana la ricarica di casa copre il quotidiano; i Supercharger servono ai viaggi. LFP (Standard) e NMC (Long Range) cambiano la percentuale quotidiana consigliata, non il referral.",
-        "tableCaption": "Autonomia Tesla Model 3 (WLTP indicativa)",
-        "tableHeaders": ["Versione", "Autonomia WLTP (indicativa)"],
+        "tableCaption": "Autonomia Tesla Model 3 (WLTP, configuratore Tesla dicembre 2026)",
+        "tableHeaders": ["Versione", "Autonomia WLTP"],
         "tableRows": [
-          { "label": "Standard / RWD", "value": "circa 500–520 km" },
-          { "label": "Long Range RWD", "value": "circa 600–700 km" },
-          { "label": "Long Range AWD", "value": "circa 600–630 km" },
-          { "label": "Performance", "value": "circa 530–560 km" }
+          { "label": "Standard / RWD", "value": "572 km" },
+          { "label": "Long Range RWD", "value": "750 km" },
+          { "label": "Long Range AWD", "value": "660 km" },
+          { "label": "Performance", "value": "600 km" }
         ],
         "relatedHref": "/ricarica",
         "relatedLabel": "Come ricaricare LFP e NMC"
@@ -209,7 +209,7 @@
     "faq": [
       {
         "q": "Qual è l'autonomia della Model 3?",
-        "a": "Standard/RWD intorno ai 500 km WLTP indicativi; Long Range spesso sopra i 600 km. Verifica tesla.com. Freddo e autostrada riducono i km reali."
+        "a": "572 km WLTP la trazione posteriore, fino a 750 km la Long Range RWD (configuratore, dicembre 2026). Verifica tesla.com. Freddo e autostrada riducono i km reali."
       },
       {
         "q": "La Model 3 2026 è diversa dalla Highland?",

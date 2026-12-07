@@ -1,5 +1,6 @@
 {
-  "checkedAt": "2026-11-21",
+  "publishedAt": "2026-11-21",
+  "checkedAt": "2026-12-07",
   "approvedOn": "2026-11-20",
   "monthlyPrice": 99,
   "transferOrderDeadline": "2026-12-20",
@@ -22,6 +23,10 @@
     {
       "label": "Tesla Europe su X, annuncio del 20 novembre 2026 alle 11:21 («Now approved in Italy»)",
       "url": "https://x.com/teslaeurope"
+    },
+    {
+      "label": "Ministero delle Infrastrutture e dei Trasporti, «Guida Assistita, via libera del MIT al Sistema Tesla» (20 novembre 2026)",
+      "url": "https://www.mit.gov.it/comunicazione/news/guida-assistita-libera-del-mit-al-sistema-tesla"
     },
     {
       "label": "Tesla Italia, pagina di assistenza «Tesla Assisted Driving»",
@@ -54,6 +59,11 @@
     {
       "label": "RDW, approvazione provvisoria nei Paesi Bassi (in inglese)",
       "url": "https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands"
+    },
+    {
+      "label": "FSDTracker.eu, la Francia voterà sì il 15 dicembre (4 dicembre 2026, in inglese)",
+      "url": "https://fsdtracker.eu/blog/france-will-vote-for-tesla-assisted-driving-at-the-eu-s-15-december-vote"
     }
-  ]
+  ],
+  "euVoteOn": "2026-12-15"
 }

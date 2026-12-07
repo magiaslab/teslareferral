@@ -7,12 +7,12 @@ import Faq from '../components/Faq.astro';
 import KeyPoints from '../components/KeyPoints.astro';
 import ReferralCta from '../components/ReferralCta.astro';
 import prices from '../content/prices.json';
-import { formatVerifiedDateIt, REFERRAL_CTA, ROUTES, SITE_URL, VERIFIED_DATE } from '../consts';
+import { PRICES_VERIFIED_DATE, formatVerifiedDateIt, REFERRAL_CTA, ROUTES, SITE_URL, VERIFIED_DATE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { articlePageJsonLd } from '../lib/schema';
 import type { FaqItem, PriceRow } from '../types';
 
-const verified = formatVerifiedDateIt();
+const verified = formatVerifiedDateIt(PRICES_VERIFIED_DATE);
 const rows = prices.rows as PriceRow[];
 const model3Rows = rows.filter((row) => row.model === 'Model 3').sort((a, b) => a.listinoEur - b.listinoEur);
 const modelYRows = rows.filter((row) => row.model === 'Model Y').sort((a, b) => a.listinoEur - b.listinoEur);
@@ -56,6 +56,7 @@ const pageFaq: FaqItem[] = [
 ];
 
 const jsonLd = articlePageJsonLd({
+  modified: PRICES_VERIFIED_DATE,
   path: ROUTES.prices,
   crumbName: 'Prezzi e incentivi',
   headline: h1,
@@ -80,7 +81,7 @@ const jsonLd = articlePageJsonLd({
         items={[{ name: 'Home', path: '/' }, { name: 'Prezzi e incentivi', path: ROUTES.prices }]}
       />
       <div class="mt-4">
-        <ArticleMeta reading="Guida · Lettura 8 min" />
+        <ArticleMeta verifiedOn={PRICES_VERIFIED_DATE} reading="Guida · Lettura 8 min" />
       </div>
       <h1 class="display-40 m-0 mt-4">{h1}</h1>
       <p class="body-18 m-0 mt-6">
@@ -135,6 +136,18 @@ const jsonLd = articlePageJsonLd({
           <a href={ROUTES.modelYStandard} class="text-brand">Model Y Standard</a>. SUV,
           autonomia e 7 posti: <a href={ROUTES.modelY} class="text-brand">guida Model Y</a>.
         </p>
+        <h3 class="heading-22 m-0 mt-8">Bonus permuta Model Y: 2.980 €</h3>
+        <p class="body-18 m-0 mt-4">
+          Se dai dentro la tua auto attuale, Tesla toglie 2.980 € dal prezzo della Model Y a
+          trazione posteriore. Vale per gli ordini fatti dal 1° ottobre 2026 con consegna entro il
+          31 marzo 2027: se la consegna slitta oltre, il bonus salta. Non vale per leasing operativo
+          e ordini aziendali, e Tesla scrive che non si somma ad altre offerte, per esempio ai
+          finanziamenti a tasso agevolato.
+        </p>
+        <p class="body-18 m-0 mt-4">
+          Il 7 dicembre sul configuratore il mio codice referral risultava applicato insieme al
+          bonus. Prima di confermare l'ordine controlla che nel riepilogo ci siano tutti e due.
+        </p>
       </section>
 
       <section class="mt-16">
@@ -143,7 +156,7 @@ const jsonLd = articlePageJsonLd({
           Il <strong>Tesla prezzo</strong> e il <strong>costo Tesla 2026</strong> in Italia
           sono il listino Model 3 o Model Y sul configuratore, più optional, meno eventuale
           incentivo pubblico. Non esiste un prezzo unico «Tesla». Tabella sotto: verificato a{' '}
-          {verified} ({VERIFIED_DATE}), soggetto a variazioni Tesla.
+          {verified} ({PRICES_VERIFIED_DATE}), soggetto a variazioni Tesla.
         </p>
         <p class="body-16 text-ink-soft m-0 mt-4">{prices.note}</p>
         <div class="mt-8 overflow-hidden rounded-[14px] border border-line">

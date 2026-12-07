@@ -15,6 +15,7 @@ import type { FaqItem } from '../types';
 
 const approved = formatDayIt(tad.approvedOn);
 const checked = formatDayIt(tad.checkedAt);
+const euVote = formatDayIt(tad.euVoteOn);
 const transferDeadline = formatDayIt(tad.transferOrderDeadline);
 const price = `${tad.monthlyPrice} €`;
 
@@ -56,7 +57,8 @@ const jsonLd = articlePageJsonLd({
   description,
   about: 'Tesla Assisted Driving FSD Supervisionato Italia approvazione prezzo abbonamento',
   faqItems: pageFaq,
-  date: tad.checkedAt,
+  date: tad.publishedAt,
+  modified: tad.checkedAt,
 });
 ---
 
@@ -88,6 +90,7 @@ const jsonLd = articlePageJsonLd({
             <li>L'aggiornamento sta arrivando alle auto a scaglioni: non tutte lo ricevono lo stesso giorno.</li>
             <li>Per ora serve l'hardware più recente. Le Tesla con Hardware 3 aspettano.</li>
             <li>{price} al mese, niente acquisto definitivo. Con un'auto nuova il primo mese è di prova.</li>
+            <li>Il {euVote} è possibile il voto europeo che lo estenderebbe a tutta l'Unione. L'approvazione italiana resta comunque.</li>
           </ul>
         </Callout>
       </div>
@@ -138,7 +141,14 @@ const jsonLd = articlePageJsonLd({
           Il primo paese è stato l'Olanda: l'ente olandese per i veicoli (RDW) ha dato un'approvazione
           provvisoria con la procedura europea per le tecnologie nuove, l'articolo 39. Gli altri
           paesi, Italia compresa, l'hanno riconosciuta. Vale nei paesi che l'hanno approvata, non in
-          tutta Europa. Un voto europeo che la estenderebbe a tutti è atteso non prima di dicembre.
+          tutta Europa. Il 19 novembre la Motorizzazione l'ha riconosciuta per l'Italia e il giorno
+          dopo il Ministero dei Trasporti l'ha annunciato: siamo il dodicesimo paese.
+        </p>
+        <p class="body-18 m-0 mt-4">
+          Per estenderla a tutta l'Unione serve un voto del comitato tecnico europeo sui veicoli. È in
+          calendario il {euVote}, con la formula «possibile voto»: quel giorno si può votare, ma non è
+          detto. Il 4 dicembre la Francia, che fino all'estate era contraria, ha annunciato che voterà
+          sì. Servono almeno 15 paesi su 27 che insieme facciano il 65% degli abitanti dell'Unione.
         </p>
         <p class="body-18 m-0 mt-4">
           Se il voto europeo andasse male, l'approvazione italiana resta: è una decisione del nostro
