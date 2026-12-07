@@ -13,7 +13,10 @@ import Pill from '../components/Pill.astro';
 import Step from '../components/Step.astro';
 import faq from '../content/faq.json';
 import {
+  formatDayIt,
   formatVerifiedDateIt,
+  REFERRAL_CODE,
+  REFERRAL_VERIFIED_DATE,
   HOW_TO_STEPS,
   CONTACT_EMAIL,
   CONTACT_MAILTO,
@@ -25,14 +28,14 @@ import {
   VERIFIED_DATE,
 } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { homeJsonLd } from '../lib/schema';
+import { HOME_FAQ_COUNT, homeJsonLd } from '../lib/schema';
 import type { FaqItem } from '../types';
 
-const verified = formatVerifiedDateIt(VERIFIED_DATE);
-const title = 'Referral Tesla Italia: 1.000 km Supercharger con il codice';
-const description =
-  'In Italia il codice referral Tesla aggiunge circa 1.000 km Supercharger su Model 3 e Model Y nuove, allo stesso prezzo di listino. Va usato prima di ordinare.';
-const homeFaq = (faq as FaqItem[]).slice(0, 5);
+const verified = formatDayIt(REFERRAL_VERIFIED_DATE);
+const month = formatVerifiedDateIt(REFERRAL_VERIFIED_DATE);
+const title = `Codice referral Tesla Italia (${month}): 1.000 km Supercharger`;
+const description = `Il codice referral Tesla per l'Italia è ${REFERRAL_CODE}, verificato il ${verified}: circa 1.000 km Supercharger su Model 3 e Model Y nuove, stesso prezzo di listino. Va usato prima di ordinare.`;
+const homeFaq = (faq as FaqItem[]).slice(0, HOME_FAQ_COUNT);
 ---
 
 <BaseLayout
@@ -49,13 +52,14 @@ const homeFaq = (faq as FaqItem[]).slice(0, 5);
           <Pill variant="brand" icon="badge-check">Ho una Model Y</Pill>
         </div>
         <h1 class="display-56 m-0 mt-5">
-          1.000 km Supercharger con il codice referral Tesla
+          Codice referral Tesla Italia: 1.000 km Supercharger
         </h1>
         <p class="body-18 text-ink-soft m-0 mt-6 max-w-[40rem]">
-          In Italia il <strong class="text-ink font-semibold">referral Tesla</strong> non sconta
-          il listino: paghi lo stesso prezzo e ricevi{' '}
+          Il mio codice referral Tesla è{' '}
+          <strong class="text-ink font-semibold font-mono">{REFERRAL_CODE}</strong>, controllato su
+          Tesla.com il {verified}. Non sconta il listino: paghi lo stesso prezzo e ricevi{' '}
           <span class="num-hl">1.000 km di ricariche gratuite</span>
-          {' '}su Model 3 e Model Y, se usi il codice prima di ordinare.
+          {' '}su Model 3 e Model Y nuove, se apri il link prima di ordinare.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row gap-4">
           <Button href={REFERRAL_URL} external hero icon="arrow-right">Ottieni i 1.000 km</Button>
@@ -89,6 +93,29 @@ const homeFaq = (faq as FaqItem[]).slice(0, 5);
     </div>
   </section>
 
+  <section id="vale-ancora" class="pb-16 md:pb-24" aria-labelledby="vale-ancora-titolo">
+    <div class="wrap max-w-[76ch]">
+      <h2 id="vale-ancora-titolo" class="heading-28 m-0">Il referral Tesla vale ancora in Italia?</h2>
+      <p class="body-18 m-0 mt-4">
+        Sì. Il {verified} la pagina «Segnala e guadagna» di Tesla Italia elenca ancora Model 3 e
+        Model Y tra i prodotti con il vantaggio per chi compra, e il mio link apre la pagina
+        «Ordina con il referral di Alessandro» con i 1.000 km. Dal 30 ottobre a oggi Tesla mi ha
+        confermato quattro ordini fatti con il mio link.
+      </p>
+      <p class="body-18 m-0 mt-4">
+        In giro, anche nei riassunti di Google, si legge che dal 30 ottobre 2026 il referral non
+        vale più sulle Tesla nuove. Viene dalle regole cambiate in altri paesi, come gli Stati
+        Uniti. In Italia, oggi, il programma è quello di prima. Le condizioni sono sulla{' '}
+        <a
+          href="https://www.tesla.com/it_it/support/refer-and-earn"
+          class="text-brand"
+          target="_blank"
+          rel="noopener">pagina ufficiale di Tesla Italia</a
+        >: se cambiano, aggiorno qui la data.
+      </p>
+    </div>
+  </section>
+
   <TadBanner />
 
   <section class="pb-16 md:pb-24">
@@ -97,8 +124,8 @@ const homeFaq = (faq as FaqItem[]).slice(0, 5);
         <p class="m-0">
           Con un codice referral Tesla ricevi circa 1.000 km Supercharger su Model 3 e
           Model Y, allo stesso prezzo di listino. Usalo prima di configurare l'auto:
-          dopo l'ordine non si aggiunge. Tesla può cambiare l'offerta
-          ({verified}).
+          dopo l'ordine non si aggiunge. Tesla può cambiare l'offerta (controllato il
+          {verified}).
         </p>
       </Callout>
       <KeyPoints

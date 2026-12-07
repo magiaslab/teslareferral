@@ -72,3 +72,9 @@ Env di produzione: Netlify → Site configuration → Environment variables.
 ## Guida assistita (dal 21/11/2026)
 
 Fatti e date in `src/content/assisted-driving.json` (prezzo, paesi, scadenza trasferimento, fonti). Da ricontrollare sulle pagine Tesla Italia elencate nel file: al voto europeo (atteso a dicembre 2026), quando arriva la versione per Hardware 3 e dopo il 20/12/2026, quando scade il trasferimento del pacchetto comprato. I dati non scritti da Tesla (49 € per chi ha Autopilot avanzato, conferma con la rotellina oltre il +10%, parcheggio non incluso in Europa) sono nel testo come racconti di chi l'ha provato.
+
+## Date di verifica
+
+- `REFERRAL_VERIFIED_DATE` (`src/consts.ts`): ultimo controllo del programma referral su tesla.com/it_it (pagina «Segnala e guadagna» e link ts.la). Compare in home, nel piè di pagina, nella tabella modelli e nel titolo per Google («dicembre 2026»). Aggiornarla ogni mese, dopo aver riaperto le due pagine.
+- `VERIFIED_DATE`: data dei listini e delle pagine con i prezzi. Si cambia solo quando si rileggono i prezzi sul configuratore.
+- Dal 30/10/2026 Tesla ha cambiato il referral in altri paesi (Stati Uniti) e il riassunto AI di Google lo riporta come generale. In Italia al 07/12/2026 vale ancora: la home lo dice nella sezione «Il referral Tesla vale ancora in Italia?».

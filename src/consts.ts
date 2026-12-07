@@ -1,5 +1,8 @@
 export const SITE_URL = 'https://teslareferral.it';
-export const REFERRAL_URL = 'https://ts.la/alessandro519156';
+export const REFERRAL_CODE = 'alessandro519156';
+export const REFERRAL_URL = `https://ts.la/${REFERRAL_CODE}`;
+/** Ultimo controllo del programma referral su tesla.com/it_it (pagina «Segnala e guadagna» e link referral). Diversa da VERIFIED_DATE, che vale per i listini. */
+export const REFERRAL_VERIFIED_DATE = '2026-12-07';
 export const OCTOPUS_REFERRAL_URL = 'https://octopusenergy.it/octo-friends/crisp-eland-323';
 export const OCTOPUS_IO_URL = 'https://octopusenergy.it/intelligent-octopus';
 export const OCTOPUS_IO_TERMS =
