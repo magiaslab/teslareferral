@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://teslareferral.it',
   trailingSlash: 'never',
   output: 'static',
+  compressHTML: true,
   build: {
     inlineStylesheets: 'always',
     format: 'file',
