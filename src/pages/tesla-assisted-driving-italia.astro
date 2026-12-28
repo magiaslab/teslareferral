@@ -17,6 +17,7 @@ const approved = formatDayIt(tad.approvedOn);
 const checked = formatDayIt(tad.checkedAt);
 const euVote = formatDayIt(tad.euVoteOn);
 const transferDeadline = formatDayIt(tad.transferOrderDeadline);
+const euCountries = tad.countries.filter((c) => c !== 'Svizzera');
 const price = `${tad.monthlyPrice} €`;
 
 const title = 'Tesla Assisted Driving in Italia (ex FSD): prezzo, auto compatibili, attivazione';
@@ -26,7 +27,7 @@ const h1 = 'Tesla Assisted Driving in Italia: cos\'è l\'ex FSD, quanto costa e 
 const pageFaq: FaqItem[] = [
   {
     q: 'L\'FSD di Tesla è approvato in Italia?',
-    a: `Sì. Dal ${approved} l'Italia è nell'elenco dei paesi in cui Tesla Assisted Driving, il nome europeo di FSD Supervisionato, si può usare. È il dodicesimo paese europeo. L'auto la riceve con un aggiornamento software, che arriva a scaglioni.`,
+    a: `Sì. Dal ${approved} l'Italia è nell'elenco dei paesi in cui Tesla Assisted Driving, il nome europeo di FSD Supervisionato, si può usare. È stato il dodicesimo paese europeo; a dicembre si sono aggiunte Svizzera e Germania. L'auto la riceve con un aggiornamento software, che arriva a scaglioni.`,
   },
   {
     q: 'Quanto costa Tesla Assisted Driving in Italia?',
@@ -38,15 +39,15 @@ const pageFaq: FaqItem[] = [
   },
   {
     q: 'Funziona sulle Tesla con Hardware 3?',
-    a: 'Non ancora. Sulle auto che non hanno l\'hardware richiesto Tesla permette di abbonarsi solo a Tesla Assisted Driving Basic. Per la versione completa sulle auto più vecchie bisogna aspettare un\'approvazione europea.',
+    a: `Non ancora. Sulle auto che non hanno l\'hardware richiesto Tesla permette di abbonarsi solo a Tesla Assisted Driving Basic. Anche il voto europeo del ${euVote} riguarda solo l\'Hardware 4: Tesla non ha detto se e quando la versione completa arriverà sulle auto più vecchie.`,
   },
   {
     q: 'Funziona anche all\'estero?',
     a: 'Solo nei paesi che l\'hanno approvato. Avvicinandoti al confine di un paese che non l\'ha approvato ricevi un avviso e il sistema si disattiva.',
   },
   {
-    q: 'Cambia qualcosa per il referral?',
-    a: 'No. Il referral dà circa 1.000 km Supercharger su una Model 3 o Model Y nuova ordinata con il codice. La guida assistita è un abbonamento a parte, che puoi aggiungere all\'ordine.',
+    q: 'Esiste un referral per la guida assistita?',
+    a: 'In Italia no. Negli Stati Uniti da fine ottobre il referral di Tesla dà un mese di FSD gratis a chi si abbona con il tuo link, ma da noi Tesla non l\'ha annunciato: la pagina italiana «Segnala e guadagna» vale ancora solo per chi compra una Model 3 o Model Y nuova, con circa 1.000 km Supercharger. Se lo portano in Italia lo scrivo qui.',
   },
 ];
 
@@ -86,11 +87,11 @@ const jsonLd = articlePageJsonLd({
       <div class="mt-8">
         <Callout title={`Com'è la situazione al ${checked}`}>
           <ul class="m-0 pl-5 grid gap-2 list-disc">
-            <li>Approvato in Italia, dodicesimo paese europeo dopo {tad.countries.slice(0, -1).join(', ')}.</li>
+            <li>Approvato in Italia dal {approved}. Oggi si usa in {tad.countries.length} paesi europei: a dicembre si sono aggiunte Svizzera e Germania.</li>
             <li>L'aggiornamento sta arrivando alle auto a scaglioni: non tutte lo ricevono lo stesso giorno.</li>
             <li>Per ora serve l'hardware più recente. Le Tesla con Hardware 3 aspettano.</li>
             <li>{price} al mese, niente acquisto definitivo. Con un'auto nuova il primo mese è di prova.</li>
-            <li>Il {euVote} è possibile il voto europeo che lo estenderebbe a tutta l'Unione. L'approvazione italiana resta comunque.</li>
+            <li>Il {euVote} i paesi dell'Unione hanno votato sì. Ora manca la decisione della Commissione, attesa a gennaio; per l'Italia non cambia nulla.</li>
           </ul>
         </Callout>
       </div>
@@ -145,14 +146,20 @@ const jsonLd = articlePageJsonLd({
           dopo il Ministero dei Trasporti l'ha annunciato: siamo il dodicesimo paese.
         </p>
         <p class="body-18 m-0 mt-4">
-          Per estenderla a tutta l'Unione serve un voto del comitato tecnico europeo sui veicoli. È in
-          calendario il {euVote}, con la formula «possibile voto»: quel giorno si può votare, ma non è
-          detto. Il 4 dicembre la Francia, che fino all'estate era contraria, ha annunciato che voterà
-          sì. Servono almeno 15 paesi su 27 che insieme facciano il 65% degli abitanti dell'Unione.
+          Per estenderla a tutta l'Unione serviva un voto del comitato tecnico europeo sui veicoli. Il
+          {euVote} è arrivato il sì: secondo il registro dei comitati della Commissione 22 paesi a
+          favore, nessuno contrario, uno astenuto e quattro non presenti. La Francia, contraria fino
+          all'estate, aveva annunciato il suo sì il 4 dicembre.
         </p>
         <p class="body-18 m-0 mt-4">
-          Se il voto europeo andasse male, l'approvazione italiana resta: è una decisione del nostro
-          paese. Lo spiega anche Lampi di Tesla nella diretta del 20 novembre.
+          Il voto da solo non accende niente. Ora la Commissione deve adottare e pubblicare la sua
+          decisione, attesa a gennaio; poi l'ente olandese trasforma l'approvazione provvisoria in una
+          valida in tutta l'Unione e Tesla può partire negli altri paesi. Riguarda le auto con
+          Hardware 4. Per chi guida in Italia non cambia niente: l'approvazione c'era già.
+        </p>
+        <p class="body-18 m-0 mt-4">
+          Nel frattempo, a dicembre, la guida assistita è arrivata anche in Svizzera e in Germania, con
+          approvazioni nazionali come la nostra.
         </p>
       </section>
 
@@ -168,7 +175,8 @@ const jsonLd = articlePageJsonLd({
           Con l'Hardware 3 per ora puoi abbonarti solo a Tesla Assisted Driving Basic, sempre a{' '}
           {price} al mese. Se più avanti l'auto diventa idonea, Tesla dice che l'abbonamento Basic
           passa da solo alla versione completa, senza costi in più. Chi segue Tesla da vicino si
-          aspetta una versione per l'Hardware 3 solo dopo il voto europeo.
+          aspettava una versione per l'Hardware 3 dopo il voto europeo, ma il sì del {euVote} vale solo
+          per l'Hardware 4 e Tesla per ora non ha dato date.
         </p>
         <p class="body-18 m-0 mt-4">
           Le funzioni possono cambiare anche per modello, allestimento, anno e versione del software.
@@ -195,6 +203,12 @@ const jsonLd = articlePageJsonLd({
           <li>
             <strong>Auto nuova:</strong> lo aggiungi all'ordine e l'abbonamento parte dopo un mese di
             prova.
+          </li>
+          <li>
+            <strong>Hai già una Tesla:</strong> Tesla Italia prevede una prova anche per i proprietari,
+            se non sei già abbonato e la tua auto non può avere solo la versione Basic. Sulla pagina
+            non scrive quanto dura: a me, a fine dicembre, sono arrivati due mesi gratis. Parte da sola
+            dopo un avviso via e-mail e nell'app, e non la puoi rimandare.
           </li>
         </ul>
         <p class="body-18 m-0 mt-4">
@@ -268,7 +282,8 @@ const jsonLd = articlePageJsonLd({
       <section class="mt-16">
         <h2 class="heading-28 m-0">All'estero</h2>
         <p class="body-18 m-0 mt-4">
-          Funziona nei paesi che l'hanno approvato: oggi {tad.countries.join(', ')}. Se vai verso un
+          Funziona nei paesi che l'hanno approvato: oggi {tad.countries.join(', ')}. Gli altri
+          {27 - euCountries.length} paesi dell'Unione lo avranno dopo la decisione europea. Se vai verso un
           paese che non l'ha approvato, vicino al confine ricevi un avviso e il sistema si spegne. Lì
           torni alle funzioni che avevi prima sull'auto.
         </p>
@@ -282,8 +297,8 @@ const jsonLd = articlePageJsonLd({
           l'Autopilot, avanzato o FSD si chiede cosa succede alla sua auto. Ho messo tutto in una
           pagina:{' '}
           <a href={ROUTES.autopilot} class="text-brand">Autopilot Tesla, cosa cambia</a>. Se hai FSD
-          comprato e vuoi cambiare auto, c'è una scadenza: l'ordine della nuova Tesla va fatto entro
-          il {transferDeadline}.
+          comprato: l'offerta per spostarlo su una Tesla nuova è finita il {transferDeadline}. Vale
+          solo per le auto ordinate entro quella data e non ancora consegnate.
         </p>
       </section>
 
