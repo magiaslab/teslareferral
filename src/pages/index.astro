@@ -12,6 +12,7 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 import Pill from '../components/Pill.astro';
 import Step from '../components/Step.astro';
 import faq from '../content/faq.json';
+import referralOrders from '../content/referral-orders.json';
 import {
   formatDayIt,
   formatVerifiedDateIt,
@@ -36,6 +37,14 @@ const month = formatVerifiedDateIt(REFERRAL_VERIFIED_DATE);
 const title = `Codice referral Tesla Italia (${month}): 1.000 km Supercharger`;
 const description = `Il codice referral Tesla per l'Italia è ${REFERRAL_CODE}, verificato il ${verified}: circa 1.000 km Supercharger su Model 3 e Model Y nuove, stesso prezzo di listino. Va usato prima di ordinare.`;
 const homeFaq = (faq as FaqItem[]).slice(0, HOME_FAQ_COUNT);
+const monthName = (ym: string) =>
+  new Date(`${ym}-01T12:00:00`).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+const ordersYear = referralOrders.months
+  .filter((m) => m.month.startsWith('2026'))
+  .reduce((sum, m) => sum + m.orders, 0);
+const ordersSinceNov = referralOrders.months
+  .filter((m) => m.month >= '2026-11')
+  .reduce((sum, m) => sum + m.orders, 0);
 ---
 
 <BaseLayout
@@ -100,7 +109,7 @@ const homeFaq = (faq as FaqItem[]).slice(0, HOME_FAQ_COUNT);
         Sì. Il {verified} la pagina «Segnala e guadagna» di Tesla Italia elenca ancora Model 3 e
         Model Y tra i prodotti con il vantaggio per chi compra, e il mio link apre la pagina
         «Ordina con il referral di Alessandro» con i 1.000 km. Dal 30 ottobre a oggi Tesla mi ha
-        confermato quattro ordini fatti con il mio link.
+        confermato {ordersSinceNov} ordini fatti con il mio link, l'ultimo il {verified}.
       </p>
       <p class="body-18 m-0 mt-4">
         In giro, anche nei riassunti di Google, si legge che dal 30 ottobre 2026 il referral non
@@ -116,7 +125,59 @@ const homeFaq = (faq as FaqItem[]).slice(0, HOME_FAQ_COUNT);
     </div>
   </section>
 
+  <section id="ordini-confermati" class="pb-16 md:pb-24" aria-labelledby="ordini-titolo">
+    <div class="wrap max-w-[76ch]">
+      <h2 id="ordini-titolo" class="heading-28 m-0">Funziona davvero? Gli ordini fatti con il mio codice</h2>
+      <p class="body-18 m-0 mt-4">
+        Per ogni ordine fatto con il link Tesla mi manda un'email, «Grazie per aver proposto il
+        referral». Le conto qui, senza nomi: è il modo più semplice per sapere che il codice
+        funziona ancora.
+      </p>
+      <table class="mt-6 w-full body-16 border-collapse">
+        <caption class="sr-only">Ordini Tesla confermati con il codice {REFERRAL_CODE}</caption>
+        <thead>
+          <tr class="border-b border-line text-left">
+            <th scope="col" class="py-2 pr-4 font-semibold">Mese</th>
+            <th scope="col" class="py-2 font-semibold">Ordini confermati da Tesla</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            referralOrders.months.map((m) => (
+              <tr class="border-b border-line">
+                <td class="py-2 pr-4">{monthName(m.month)}</td>
+                <td class="py-2 font-mono">{m.orders}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="body-18 m-0 mt-6">
+        Nel 2026 fanno {ordersYear} ordini. Tesla riconosce al massimo {referralOrders.yearlyCap}{' '}
+        ordini l'anno per ogni link, e se il limite è raggiunto chi compra non riceve i chilometri.
+        Il conteggio riparte a gennaio; se il mio link arriva al limite lo scrivo qui.
+      </p>
+    </div>
+  </section>
+
   <TadBanner />
+
+  <section id="sconto" class="pb-16 md:pb-24" aria-labelledby="sconto-titolo">
+    <div class="wrap max-w-[76ch]">
+      <h2 id="sconto-titolo" class="heading-28 m-0">Il codice referral Tesla dà uno sconto?</h2>
+      <p class="body-18 m-0 mt-4">
+        No, oggi in Italia no. Alcuni siti parlano ancora di 500 € di sconto: era il programma del
+        2023. Adesso chi ordina con il codice paga il listino e riceve circa 1.000 km Supercharger.
+      </p>
+      <p class="body-18 m-0 mt-4">
+        Il referral però si somma ad altre cose. Il 7 dicembre sul configuratore era applicato
+        insieme al bonus permuta di 2.980 € sulla Model Y a trazione posteriore, e con un'auto
+        nuova arriva anche la prova della guida assistita. Gli incentivi statali sono un
+        discorso a parte. Tutto in{' '}
+        <a href={ROUTES.prices} class="text-brand">prezzi e incentivi 2026</a>.
+      </p>
+    </div>
+  </section>
 
   <section class="pb-16 md:pb-24">
     <div class="wrap grid gap-8">
