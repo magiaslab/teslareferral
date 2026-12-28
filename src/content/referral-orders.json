@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-28",
+  "note": "Ordini confermati da Tesla con le email «Grazie per aver proposto il referral» (una per ordine). Niente nomi dei clienti sul sito.",
+  "yearlyCap": 10,
+  "months": [
+    { "month": "2026-09", "orders": 1 },
+    { "month": "2026-10", "orders": 0 },
+    { "month": "2026-11", "orders": 2 },
+    { "month": "2026-12", "orders": 5 }
+  ]
+}
