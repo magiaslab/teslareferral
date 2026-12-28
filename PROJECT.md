@@ -71,7 +71,7 @@ Env di produzione: Netlify → Site configuration → Environment variables.
 
 ## Guida assistita (dal 21/11/2026)
 
-Fatti e date in `src/content/assisted-driving.json` (prezzo, paesi, scadenza trasferimento, fonti). Da ricontrollare sulle pagine Tesla Italia elencate nel file: al voto europeo (atteso a dicembre 2026), quando arriva la versione per Hardware 3 e dopo il 20/12/2026, quando scade il trasferimento del pacchetto comprato. I dati non scritti da Tesla (49 € per chi ha Autopilot avanzato, conferma con la rotellina oltre il +10%, parcheggio non incluso in Europa) sono nel testo come racconti di chi l'ha provato.
+Fatti e date in `src/content/assisted-driving.json` (prezzo, paesi, scadenza trasferimento, fonti). Da ricontrollare sulle pagine Tesla Italia elencate nel file: quando la Commissione pubblica la decisione europea (attesa a gennaio 2027, dopo il sì del 15/12/2026), quando arriva la versione per Hardware 3 e se Tesla porta in Italia il referral per la guida assistita (al 28/12/2026 solo negli Stati Uniti). Il trasferimento del pacchetto comprato è finito il 20/12/2026. I dati non scritti da Tesla (49 € per chi ha Autopilot avanzato, conferma con la rotellina oltre il +10%, parcheggio non incluso in Europa) sono nel testo come racconti di chi l'ha provato.
 
 ## Date di verifica
 
@@ -79,5 +79,5 @@ Fatti e date in `src/content/assisted-driving.json` (prezzo, paesi, scadenza tra
 - `PRICES_VERIFIED_DATE`: ultimo controllo dei listini Model 3 e Model Y sul configuratore (prezzo in contanti per privati). Vale per prezzi, schede modello, Model 3 2026 e Model Y Standard (riga «Ultimo aggiornamento» e `dateModified`). Al 07/12/2026 listini identici al 9/10.
 - `VERIFIED_DATE`: data generale delle altre pagine (ricarica, store, software, FAQ…). Si cambia solo quando quelle pagine vengono riviste.
 - `availability.json`: `checkedAt` è il controllo dello stock (vale per consegna e tempi di consegna), `configuredCheckedAt` la data delle stime di consegna del configuratore. Le stime si leggono solo aprendo il riepilogo ordine: da rifare a mano.
-- `assisted-driving.json`: `publishedAt` è la data di pubblicazione delle guide, `checkedAt` l'ultimo controllo delle pagine Tesla, `euVoteOn` il voto europeo atteso. Dopo il voto del 15/12 aggiornare testo e fonti.
+- `assisted-driving.json`: `publishedAt` è la data di pubblicazione delle guide, `checkedAt` l'ultimo controllo delle pagine Tesla, `euVoteOn` la data del voto europeo (passato il 15/12/2026). `countries` segue l'elenco della pagina Tesla Italia; la Svizzera non è nell'Unione e il conto dei paesi UE mancanti la esclude.
 - Dal 30/10/2026 Tesla ha cambiato il referral in altri paesi (Stati Uniti) e il riassunto AI di Google lo riporta come generale. In Italia al 07/12/2026 vale ancora: la home lo dice nella sezione «Il referral Tesla vale ancora in Italia?».

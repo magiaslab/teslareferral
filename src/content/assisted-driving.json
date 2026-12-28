@@ -1,6 +1,6 @@
 {
   "publishedAt": "2026-11-21",
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-28",
   "approvedOn": "2026-11-20",
   "monthlyPrice": 99,
   "transferOrderDeadline": "2026-12-20",
@@ -16,7 +16,9 @@
     "Slovacchia",
     "Lettonia",
     "Finlandia",
-    "Italia"
+    "Italia",
+    "Svizzera",
+    "Germania"
   ],
   "maxEngageKmh": 140,
   "sources": [
@@ -41,6 +43,14 @@
       "url": "https://www.tesla.com/it_it/support/tesla-assisted-driving/transfer"
     },
     {
+      "label": "Tesla Italia, «Prova di Tesla Assisted Driving per i proprietari di veicoli Tesla»",
+      "url": "https://www.tesla.com/it_it/support/tesla-assisted-driving/trial-for-owners"
+    },
+    {
+      "label": "Tesla Italia, «Segnala e guadagna» (programma referral)",
+      "url": "https://www.tesla.com/it_it/support/refer-and-earn"
+    },
+    {
       "label": "Tesla Italia, «Funzioni di sicurezza attiva e Cruise Control adattivo»",
       "url": "https://www.tesla.com/it_it/support/active-safety-tacc"
     },
@@ -63,6 +73,14 @@
     {
       "label": "FSDTracker.eu, la Francia voterà sì il 15 dicembre (4 dicembre 2026, in inglese)",
       "url": "https://fsdtracker.eu/blog/france-will-vote-for-tesla-assisted-driving-at-the-eu-s-15-december-vote"
+    },
+    {
+      "label": "TeslAnt, i paesi UE approvano Tesla Assisted Driving, decisione della Commissione a gennaio (dicembre 2026, in inglese)",
+      "url": "https://teslant.com/en/news/eu-member-states-approve-tesla-assisted-driving-tcmv-2026-12"
+    },
+    {
+      "label": "Not a Tesla App, il referral per FSD negli Stati Uniti (30 ottobre 2026, in inglese)",
+      "url": "https://www.notateslaapp.com/news/4923/teslas-new-fsd-referral-program-is-live-how-it-works"
     }
   ],
   "euVoteOn": "2026-12-15"

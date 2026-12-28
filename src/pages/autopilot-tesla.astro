@@ -43,11 +43,11 @@ const situations = [
   },
   {
     label: 'Hai comprato FSD (guida autonoma completa)',
-    value: `Con l'hardware richiesto diventa Tesla Assisted Driving, senza abbonamento. Puoi spostarlo una volta su una Tesla nuova ordinata entro il ${transferDeadline}.`,
+    value: `Con l'hardware richiesto diventa Tesla Assisted Driving, senza abbonamento. L\'offerta per spostarlo su una Tesla nuova è finita il ${transferDeadline}: vale solo se l\'avevi ordinata entro quella data.`,
   },
   {
     label: 'La tua Tesla ha Hardware 3',
-    value: `Per ora puoi abbonarti solo a Tesla Assisted Driving Basic (${price} al mese). La versione completa aspetta un'approvazione europea.`,
+    value: `Per ora puoi abbonarti solo a Tesla Assisted Driving Basic (${price} al mese). Il sì europeo del 15 dicembre riguarda solo l'Hardware 4: per la versione completa Tesla non ha dato date.`,
   },
   {
     label: 'Compri una Tesla usata',
@@ -66,7 +66,7 @@ const pageFaq: FaqItem[] = [
   },
   {
     q: 'Ho FSD comprato: posso portarlo sulla nuova Tesla?',
-    a: `Sì, una volta sola, se ordini la nuova Tesla entro il ${transferDeadline}, le due auto sono sullo stesso account e firmi il trasferimento prima della consegna. Non valgono auto usate, aziendali o in leasing. La vecchia auto resta con il solo Cruise Control adattivo.`,
+    a: `Solo se hai ordinato la nuova Tesla entro il ${transferDeadline}, quando l\'offerta è finita. In quel caso si sposta una volta sola, se le due auto sono sullo stesso account e firmi il trasferimento prima della consegna. Non valgono auto usate, aziendali o in leasing. La vecchia auto resta con il solo Cruise Control adattivo.`,
   },
   {
     q: 'L\'Autopilot avanzato si trasferisce?',
@@ -116,7 +116,7 @@ const jsonLd = articlePageJsonLd({
           items={[
             'Ordini nuovi: di serie solo Cruise Control adattivo e sicurezza attiva.',
             `Guida assistita completa: ${price} al mese, niente più acquisto definitivo.`,
-            `FSD comprato: si trasferisce una volta se ordini la nuova Tesla entro il ${transferDeadline}.`,
+            `FSD comprato: l'offerta di trasferimento è finita il ${transferDeadline}.`,
             'Autopilot avanzato: resta sull\'auto, non si trasferisce.',
           ]}
         />
@@ -171,8 +171,8 @@ const jsonLd = articlePageJsonLd({
       <section class="mt-16">
         <h2 class="heading-28 m-0">Hai FSD comprato e pensi di cambiare auto</h2>
         <p class="body-18 m-0 mt-4">
-          Tesla permette di spostare il pacchetto comprato su una Tesla nuova una volta sola, a queste
-          condizioni:
+          L'offerta per spostare il pacchetto comprato su una Tesla nuova è finita il {transferDeadline}. Se
+          avevi già ordinato, lo sposti una volta sola, a queste condizioni:
         </p>
         <ul class="body-18 mt-4 pl-6 grid gap-3">
           <li>ordine della nuova Tesla fatto tra il 18 luglio 2025 e il {transferDeadline};</li>
